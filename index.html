@@ -1289,6 +1289,58 @@
 
     .projects-grid-2 { grid-template-columns: repeat(2, 1fr); }
     @media (max-width: 760px) { .projects-grid-2 { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       AJUSTEMENTS — OBJECTIFS (alignement des encarts)
+    ============================================================ */
+    .about-intro { margin-bottom: 3rem; }
+    .about-intro .languages-row { margin-bottom: 0; }
+    .about-grid { align-items: stretch; margin-top: 0; }
+    .about-visual { margin-top: 0; }
+    .about-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 1.5rem;
+      padding-top: 0.5rem;
+    }
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 1.75rem 1.5rem;
+    }
+    .stat-number {
+      font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+    .stat-label { line-height: 1.7; }
+    @keyframes floatRandom {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(0, -4px); }
+    }
+    @media (max-width: 900px) {
+      .about-intro { margin-bottom: 2rem; }
+      .about-stats { padding-top: 0; }
+    }
+
+    /* ============================================================
+       AJUSTEMENTS — GIF OBJECTIFS (affiché en entier, sans rognage)
+    ============================================================ */
+    .about-visual {
+      background: #ffffff;
+      min-height: 0;
+      aspect-ratio: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-gif {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
+    }
   </style>
 </head>
 
@@ -1371,7 +1423,7 @@
 
         <!-- COLONNE GAUCHE : image/GIF grande -->
         <div class="about-visual fade-up">
-          <img src="Avatar p.gif" alt="Illustration attributs" class="about-gif" />
+          <img src="FM attribut.gif" alt="Illustration attributs" class="about-gif" />
         </div>
 
         <!-- COLONNE DROITE : 4 cartes -->
@@ -1434,17 +1486,6 @@
         </div>
 
         <div class="flow-step fade-up">
-          <div class="flow-title">Segment</div>
-          <div class="flow-node-row">
-            <div class="flow-node">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 14v6M14 17h6"/></svg>
-            </div>
-          </div>
-          <div class="flow-dash"></div>
-          <div class="flow-desc">Rattachement des attributs à vos segments et à vos diffusions</div>
-        </div>
-
-        <div class="flow-step fade-up">
           <div class="flow-title">Analyse enrichie</div>
           <div class="flow-node-row">
             <div class="flow-node">
@@ -1453,6 +1494,17 @@
           </div>
           <div class="flow-dash"></div>
           <div class="flow-desc">Des feedbacks enrichis et des données toujours à jour</div>
+        </div>
+
+        <div class="flow-step fade-up">
+          <div class="flow-title">Segment</div>
+          <div class="flow-node-row">
+            <div class="flow-node">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 14v6M14 17h6"/></svg>
+            </div>
+          </div>
+          <div class="flow-dash"></div>
+          <div class="flow-desc">Rattachement des attributs à vos segments et à vos diffusions</div>
         </div>
 
       </div>
@@ -1552,7 +1604,7 @@
       <!-- GIF de démonstration -->
       <div class="demo-gif-block fade-up">
         <div class="demo-gif-frame">
-          <img src="Attributs LT.gif" alt="Démonstration : créer et rattacher des attributs" />
+          <img src="Attribut lié.gif" alt="Démonstration : Attribut lié" />
         </div>
       </div>
 
